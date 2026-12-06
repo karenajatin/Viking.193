@@ -32,8 +32,8 @@ export interface VenueRuleItem {
   description: string;
 }
 
-export const WHATSAPP_NUMBER = "918200097767";
-export const BOOKING_PHONE_DISPLAY = "+91 82000 97767";
+export const WHATSAPP_NUMBER = "919510820164";
+export const BOOKING_PHONE_DISPLAY = "+91 95108 20164";
 
 export const EVENT_INFO = {
   brand: "Viking.193",
