@@ -28,27 +28,6 @@ export default defineConfig(() => {
           }
         },
       },
-      // Mirrors built production output into docs/ so GitHub Pages
-      // "Deploy from a branch -> main /docs" works without GitHub Actions.
-      {
-        name: 'sync-github-pages-docs',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const docsDir = path.resolve(__dirname, 'docs');
-          if (fs.existsSync(distDir)) {
-            fs.rmSync(docsDir, {recursive: true, force: true});
-            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
-            const chatAttachmentsDir = path.join(docsDir, 'assets', 'aistudio');
-            if (fs.existsSync(chatAttachmentsDir)) {
-              fs.rmSync(chatAttachmentsDir, {recursive: true, force: true});
-            }
-          }
-        },
-      },
     ],
     resolve: {
       alias: {
