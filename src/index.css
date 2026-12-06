@@ -16,18 +16,26 @@
 }
 
 @layer base {
-  html {
+  :root {
+    color-scheme: dark only;
     background-color: #060608;
     color: #F5F2EB;
+  }
+
+  html {
+    color-scheme: dark only;
+    background-color: #060608 !important;
+    color: #F5F2EB !important;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #060608;
-    color: #F5F2EB;
+    background-color: #060608 !important;
+    color: #F5F2EB !important;
     overflow-x: hidden;
     letter-spacing: 0.01em;
+    min-height: 100dvh;
   }
 
   h1, h2, h3, .font-display {

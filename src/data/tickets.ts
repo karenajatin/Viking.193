@@ -1,113 +1,161 @@
-export type TicketId =
-  | "amalfi_coast"
-  | "swiss_alps"
-  | "kyoto_private"
-  | "maldives_atoll";
+export type TicketId = string;
 
-export interface TravelTicket {
+export interface ShowTicket {
   id: TicketId;
   code: string;
-  destination: string;
-  country: string;
+  title: string;
   subtitle: string;
   price: number;
-  duration: string;
-  cabinClass: string;
-  departureWindow: string;
-  transferNote: string;
-  routeCode: string;
-  imageUrl: string;
+  currency?: string;
+  schedule: string;
+  venue: string;
+  tier: string;
+  highlights: string;
+  imageUrl?: string;
 }
 
-export const WHATSAPP_CONCIERGE_NUMBER = "18005550199";
+export interface ScheduleItem {
+  time: string;
+  title: string;
+  detail: string;
+  isHeadliner?: boolean;
+}
 
-export const TRAVEL_TICKETS: TravelTicket[] = [
-  {
-    id: "amalfi_coast",
-    code: "AV-01",
-    destination: "Amalfi Coast",
-    country: "Italy",
-    subtitle: "Positano Cliffside & Private Yacht Charter",
-    price: 4850,
-    duration: "4 Nights",
-    cabinClass: "Private Jet Seat",
-    departureWindow: "Naples FBO · Flexible Dates",
-    transferNote: "Helicopter arrival & Riva tender transfer included",
-    routeCode: "LHR → NAP",
-    imageUrl: "/src/assets/images/ticket_amalfi_coast_1796550677060.jpg",
-  },
-  {
-    id: "swiss_alps",
-    code: "AV-02",
-    destination: "St. Moritz",
-    country: "Switzerland",
-    subtitle: "Engadin Alpine Sanctuary & Heli-Access",
-    price: 5400,
-    duration: "5 Nights",
-    cabinClass: "First Charter",
-    departureWindow: "Samedan Private Terminal · Daily",
-    transferNote: "Chauffeured Maybach tarmac pickup & ski valet",
-    routeCode: "GVA → SMV",
-    imageUrl: "/src/assets/images/ticket_swiss_alps_1796550680174.jpg",
-  },
-  {
-    id: "kyoto_private",
-    code: "AV-03",
-    destination: "Kyoto",
-    country: "Japan",
-    subtitle: "Secluded Machiya Estate & Kaiseki Access",
-    price: 6200,
-    duration: "5 Nights",
-    cabinClass: "Suite Class",
-    departureWindow: "Kansai VIP Terminal · Curated",
-    transferNote: "Fast-track diplomatic customs & private tea master",
-    routeCode: "LAX → KIX",
-    imageUrl: "/src/assets/images/ticket_kyoto_private_1796550681245.jpg",
-  },
-  {
-    id: "maldives_atoll",
-    code: "AV-04",
-    destination: "Noonu Atoll",
-    country: "Maldives",
-    subtitle: "Overwater Black-Teak Reserve & Seaplane",
-    price: 7900,
-    duration: "6 Nights",
-    cabinClass: "Ultra-VIP Charter",
-    departureWindow: "Velana Private Lounge · On Demand",
-    transferNote: "Direct private twin-otter seaplane to villa jetty",
-    routeCode: "DXB → MLE",
-    imageUrl: "/src/assets/images/ticket_maldives_atoll_1796550680664.jpg",
-  },
-];
+export interface PartnerItem {
+  role: string;
+  name: string;
+}
 
-export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
+export interface VenueRuleItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const WHATSAPP_NUMBER = "918200097767";
+export const BOOKING_PHONE_DISPLAY = "+91 82000 97767";
+
+export const EVENT_INFO = {
+  brand: "Viking.193",
+  tagline: "The Show of Divine Adventure",
+  artist: "Kushal Gadhvi",
+  eventTitle: "Kushal Gadhvi — Live in Jamnagar",
+  eventSubtitle: "The Next-Gen Dayro: A New-Age Folk Jamming Experience",
+  date: "19 December 2026",
+  dayNote: "Saturday Evening",
+  venueName: "Hotel Keshwara's",
+  city: "Jamnagar",
+  fullVenue: "Hotel Keshwara's, Jamnagar",
+  doorsOpen: "7:00 PM",
+  schedule: [
+    {
+      time: "5:00 PM",
+      title: "Box Office Opens",
+      detail: "Pass verification, wristband issuance, and on-site assistance.",
+    },
+    {
+      time: "7:00 PM",
+      title: "Gates Open",
+      detail: "Venue entry begins along with cashless F&B wristband top-ups.",
+    },
+    {
+      time: "8:00 PM",
+      title: "Anchor Engagement",
+      detail: "Evening welcome and live audience warm-up.",
+    },
+    {
+      time: "8:15 PM",
+      title: "Mimicry Singer",
+      detail: "Live vocal and comedic performance set.",
+    },
+    {
+      time: "8:30 PM",
+      title: "SK Music Album Launch",
+      detail: "Official live album premiere on the main stage.",
+    },
+    {
+      time: "9:00 PM",
+      title: "Vishyyy Exclusive",
+      detail: "Special featured showcase leading into the headliner.",
+    },
+    {
+      time: "9:30 PM",
+      title: "Kushal Gadhvi — Live",
+      detail: "The Next-Gen Dayro headlining folk jamming experience.",
+      isHeadliner: true,
+    },
+  ] as ScheduleItem[],
+  partners: [
+    { role: "Venue Partner", name: "Keshwara's" },
+    { role: "Ticketing Partner", name: "GateReady" },
+    { role: "Media Partner", name: "Arthaarthaa News" },
+    { role: "Decor Partner", name: "Upahaar Events" },
+  ] as PartnerItem[],
+  rules: [
+    {
+      number: "01",
+      title: "Single Entry & Photo ID",
+      description:
+        "Strictly single entry only with no re-entry permitted. A valid government-issued photo ID is mandatory for verification at the gate.",
+    },
+    {
+      number: "02",
+      title: "Cashless F&B Wristbands",
+      description:
+        "All food and beverage purchases inside the venue operate via non-transferable wristband top-ups. Both Cash and UPI are accepted at top-up counters.",
+    },
+    {
+      number: "03",
+      title: "Parking Advisory",
+      description:
+        "Limited parking is available at the venue on a first-come, first-served basis. Arriving early is recommended.",
+    },
+    {
+      number: "04",
+      title: "Prohibited Items",
+      description:
+        "Strictly no smoking, outside food or beverages, alcohol, or bags larger than A4 size are permitted inside the venue.",
+    },
+  ] as VenueRuleItem[],
+};
+
+// Ready for your custom exclusive show pass details
+export const SHOW_TICKETS: ShowTicket[] = [];
+
+export function formatPrice(amount: number, currency = "INR"): string {
+  return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
     style: "currency",
-    currency: "USD",
+    currency,
     maximumFractionDigits: 0,
   }).format(amount);
 }
 
 export function buildWhatsAppBookingUrl(
-  ticket: TravelTicket,
+  ticket: ShowTicket,
   quantity: number
 ): string {
+  const currency = ticket.currency ?? "INR";
   const total = ticket.price * quantity;
   const lines = [
-    "Hello Aurelia Voyages,",
+    `Hello ${EVENT_INFO.brand},`,
     "",
-    "I would like to book the following VIP Travel Ticket:",
-    `• Destination: ${ticket.destination}, ${ticket.country} (${ticket.code})`,
-    `• Experience: ${ticket.subtitle}`,
-    `• Travel Details: ${ticket.duration} | ${ticket.cabinClass} | ${ticket.routeCode}`,
-    `• Quantity: ${quantity} ${quantity === 1 ? "Guest" : "Guests"}`,
-    `• Ticket Price: ${formatCurrency(ticket.price)} each`,
-    `• Total Price: ${formatCurrency(total)}`,
+    `I would like to book passes for ${EVENT_INFO.eventTitle} (${EVENT_INFO.date}):`,
+    `• Pass Category: ${ticket.title} (${ticket.code})`,
+    `• Tier: ${ticket.tier}`,
+    `• Venue: ${ticket.venue}`,
+    `• Quantity: ${quantity} ${quantity === 1 ? "Pass" : "Passes"}`,
+    `• Price per Pass: ${formatPrice(ticket.price, currency)}`,
+    `• Total Amount: ${formatPrice(total, currency)}`,
     "",
-    "Please confirm availability and private boarding arrangements.",
+    "Please confirm availability and booking confirmation.",
   ];
 
-  return `https://wa.me/${WHATSAPP_CONCIERGE_NUMBER}?text=${encodeURIComponent(
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     lines.join("\n")
   )}`;
+}
+
+export function buildGeneralWhatsAppUrl(): string {
+  const text = `Hello ${EVENT_INFO.brand}, I would like to book passes for ${EVENT_INFO.eventTitle} on ${EVENT_INFO.date} at ${EVENT_INFO.fullVenue}.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
