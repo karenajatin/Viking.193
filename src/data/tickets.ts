@@ -1,4 +1,11 @@
-export type TicketId = string;
+import paymentQrImage from "../assets/payment-qr.jpg";
+
+export type TicketId =
+  | "normal_pass"
+  | "couple_pass"
+  | "group_booking"
+  | "n_card_pass"
+  | "n_card_vip_pass";
 
 export interface ShowTicket {
   id: TicketId;
@@ -6,12 +13,10 @@ export interface ShowTicket {
   title: string;
   subtitle: string;
   price: number;
-  currency?: string;
-  schedule: string;
-  venue: string;
+  unitLabel: string;
   tier: string;
   highlights: string;
-  imageUrl?: string;
+  featured?: boolean;
 }
 
 export interface ScheduleItem {
@@ -32,8 +37,18 @@ export interface VenueRuleItem {
   description: string;
 }
 
-export const WHATSAPP_NUMBER = "919510820164";
-export const BOOKING_PHONE_DISPLAY = "+91 95108 20164";
+export const ENQUIRY_PHONE_RAW = "+919510820164";
+export const ENQUIRY_PHONE_DISPLAY = "+91 95108 20164";
+export const ENQUIRY_WHATSAPP_NUMBER = "919510820164";
+
+export function getEnquiryWhatsAppUrl(customMessage?: string): string {
+  const message =
+    customMessage ??
+    "Hello Viking.193, I have an enquiry regarding Kushal Gadhvi Live in Jamnagar (19 Dec 2026).";
+  return `https://wa.me/${ENQUIRY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const PAYMENT_QR_IMAGE_URL: string = paymentQrImage;
 
 export const EVENT_INFO = {
   brand: "Viking.193",
@@ -119,43 +134,64 @@ export const EVENT_INFO = {
   ] as VenueRuleItem[],
 };
 
-// Ready for your custom exclusive show pass details
-export const SHOW_TICKETS: ShowTicket[] = [];
+export const SHOW_TICKETS: ShowTicket[] = [
+  {
+    id: "normal_pass",
+    code: "PASS 01",
+    title: "Normal Pass",
+    subtitle: "Standard Single Entry Pass",
+    price: 500,
+    unitLabel: "per guest",
+    tier: "General Access",
+    highlights: "Full evening access to all live acts and main stage show",
+  },
+  {
+    id: "couple_pass",
+    code: "PASS 02",
+    title: "Couple Pass",
+    subtitle: "Admits Two Guests Together",
+    price: 800,
+    unitLabel: "per couple",
+    tier: "Duo Entry",
+    highlights: "Paired entry for two guests with full access to the evening lineup",
+  },
+  {
+    id: "group_booking",
+    code: "PASS 03",
+    title: "Group Booking",
+    subtitle: "Minimum 10 Members Package",
+    price: 4000,
+    unitLabel: "min. 10 members",
+    tier: "Group Package",
+    highlights: "Dedicated group entry package designed for 10 or more members",
+  },
+  {
+    id: "n_card_pass",
+    code: "PASS 04",
+    title: "N Card Pass",
+    subtitle: "Exclusive N Card Access",
+    price: 1000,
+    unitLabel: "per pass",
+    tier: "N Card Zone",
+    highlights: "Priority N Card enclosure access with elevated stage view",
+  },
+  {
+    id: "n_card_vip_pass",
+    code: "PASS 05",
+    title: "N Card VIP Pass",
+    subtitle: "Premier Front-Stage VIP Experience",
+    price: 2500,
+    unitLabel: "per VIP pass",
+    tier: "VIP Enclosure",
+    highlights: "Prime VIP zone access for Kushal Gadhvi Live & exclusive evening sets",
+    featured: true,
+  },
+];
 
-export function formatPrice(amount: number, currency = "INR"): string {
-  return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+export function formatInr(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency,
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(amount);
-}
-
-export function buildWhatsAppBookingUrl(
-  ticket: ShowTicket,
-  quantity: number
-): string {
-  const currency = ticket.currency ?? "INR";
-  const total = ticket.price * quantity;
-  const lines = [
-    `Hello ${EVENT_INFO.brand},`,
-    "",
-    `I would like to book passes for ${EVENT_INFO.eventTitle} (${EVENT_INFO.date}):`,
-    `• Pass Category: ${ticket.title} (${ticket.code})`,
-    `• Tier: ${ticket.tier}`,
-    `• Venue: ${ticket.venue}`,
-    `• Quantity: ${quantity} ${quantity === 1 ? "Pass" : "Passes"}`,
-    `• Price per Pass: ${formatPrice(ticket.price, currency)}`,
-    `• Total Amount: ${formatPrice(total, currency)}`,
-    "",
-    "Please confirm availability and booking confirmation.",
-  ];
-
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    lines.join("\n")
-  )}`;
-}
-
-export function buildGeneralWhatsAppUrl(): string {
-  const text = `Hello ${EVENT_INFO.brand}, I would like to book passes for ${EVENT_INFO.eventTitle} on ${EVENT_INFO.date} at ${EVENT_INFO.fullVenue}.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
