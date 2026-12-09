@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ENQUIRY_PHONE_DISPLAY,
   ShowTicket,
@@ -13,6 +13,7 @@ import {
 import { Navbar } from "./components/Navbar";
 import { TicketStorefront } from "./components/TicketStorefront";
 import { PaymentQrModal } from "./components/PaymentQrModal";
+import { trackSiteVisit } from "./lib/firebase";
 
 export default function App() {
   const [activePaymentTicket, setActivePaymentTicket] =
@@ -24,6 +25,10 @@ export default function App() {
     n_card_pass: 1,
     n_card_vip_pass: 1,
   });
+
+  useEffect(() => {
+    void trackSiteVisit();
+  }, []);
 
   const handleChangeQuantity = (id: TicketId, delta: number) => {
     setQuantities((prev) => {

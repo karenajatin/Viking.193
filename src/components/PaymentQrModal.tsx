@@ -18,6 +18,7 @@ import {
   getBookingConfirmWhatsAppUrl,
   getEnquiryWhatsAppUrl,
 } from "../data/tickets";
+import { recordWhatsAppBooking } from "../lib/firebase";
 
 interface PaymentQrModalProps {
   ticket: ShowTicket | null;
@@ -346,6 +347,9 @@ export function PaymentQrModal({
               href={confirmWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                void recordWhatsAppBooking(ticket, quantity, guest);
+              }}
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#F4BD1D] px-5 text-xs font-bold tracking-wide text-[#071E4A] shadow-[0_6px_18px_rgba(244,189,29,0.34)] transition-colors duration-150 hover:bg-[#FFCE3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08214D]"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
