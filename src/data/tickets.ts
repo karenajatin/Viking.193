@@ -1,4 +1,40 @@
 import paymentQrImage from "../assets/payment-qr.jpg";
+import eventPosterImage from "../assets/event-poster.png";
+import liveMoment1 from "../assets/live-moment-1.jpg";
+import liveMoment2 from "../assets/live-moment-2.jpg";
+import liveMoment3 from "../assets/live-moment-3.jpg";
+import liveMoment4 from "../assets/live-moment-4.jpg";
+
+export interface EventGalleryPhoto {
+  src: string;
+  alt: string;
+  objectPositionClass: string;
+}
+
+export const EVENT_POSTER_IMAGE_URL: string = eventPosterImage;
+
+export const EVENT_GALLERY_PHOTOS: EventGalleryPhoto[] = [
+  {
+    src: liveMoment1,
+    alt: "Kushal Gadhvi performing on stage in front of a packed audience",
+    objectPositionClass: "object-center",
+  },
+  {
+    src: liveMoment2,
+    alt: "Kushal Gadhvi singing live with band musicians",
+    objectPositionClass: "object-top",
+  },
+  {
+    src: liveMoment3,
+    alt: "Wide concert stage lights and audience energy during live performance",
+    objectPositionClass: "object-center",
+  },
+  {
+    src: liveMoment4,
+    alt: "Night concert stage spotlights and open-air crowd view",
+    objectPositionClass: "object-center",
+  },
+];
 
 export type TicketId =
   | "normal_pass"
@@ -41,11 +77,45 @@ export const ENQUIRY_PHONE_RAW = "+919510820164";
 export const ENQUIRY_PHONE_DISPLAY = "+91 95108 20164";
 export const ENQUIRY_WHATSAPP_NUMBER = "919510820164";
 
+export interface BookingGuestDetails {
+  name: string;
+  mobile: string;
+  email: string;
+}
+
 export function getEnquiryWhatsAppUrl(customMessage?: string): string {
   const message =
     customMessage ??
     "Hello Viking.193, I have an enquiry regarding Kushal Gadhvi Live in Jamnagar (19 Dec 2026).";
   return `https://wa.me/${ENQUIRY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export function getBookingConfirmWhatsAppUrl(
+  ticket: ShowTicket,
+  quantity: number,
+  guest: BookingGuestDetails
+): string {
+  const total = ticket.price * quantity;
+  const lines = [
+    `*${EVENT_INFO.brand} — Pass Booking Confirmation*`,
+    `Event: ${EVENT_INFO.eventTitle}`,
+    `Date: ${EVENT_INFO.date} | Venue: ${EVENT_INFO.fullVenue}`,
+    ``,
+    `*Pass Details*`,
+    `Pass: ${ticket.title} (${ticket.tier})`,
+    `Quantity: ${quantity} (${ticket.unitLabel})`,
+    `Price per unit: ${formatInr(ticket.price)}`,
+    `Total Amount: ${formatInr(total)}`,
+    ``,
+    `*Guest Details*`,
+    `Name: ${guest.name.trim()}`,
+    `Mobile: ${guest.mobile.trim()}`,
+    `Email: ${guest.email.trim()}`,
+    ``,
+    `I have completed the UPI payment via QR and I will send you the screenshot of my payment. Please confirm my booking.`,
+  ];
+
+  return `https://wa.me/${ENQUIRY_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export const PAYMENT_QR_IMAGE_URL: string = paymentQrImage;
@@ -61,6 +131,7 @@ export const EVENT_INFO = {
   venueName: "Hotel Keshwara's",
   city: "Jamnagar",
   fullVenue: "Hotel Keshwara's, Jamnagar",
+  venueMapUrl: "https://maps.app.goo.gl/xzEjE4qGB6B8KudNA?g_st=ac",
   doorsOpen: "7:00 PM",
   schedule: [
     {

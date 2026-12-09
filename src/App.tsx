@@ -34,7 +34,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#060608] text-[#F5F2EB] flex flex-col">
+    <div className="min-h-dvh bg-[#F4F8FC] text-[#08214D] flex flex-col">
       <Navbar />
 
       <div className="flex-1">
@@ -58,14 +58,24 @@ export default function App() {
         onClose={() => setActivePaymentTicket(null)}
       />
 
-      <footer className="border-t border-white/[0.07] py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-[#7D786F] sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <span>Viking.193 · The Show of Divine Adventure</span>
+      <footer className="border-t-2 border-[#F4BD1D] bg-gradient-to-r from-[#061A40] via-[#082458] to-[#0B2E6E] py-7 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center text-xs sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 sm:justify-start">
+            <span className="font-display text-lg font-bold tracking-wide text-white">
+              Viking.193
+            </span>
+            <span aria-hidden="true" className="text-[#F4BD1D]">
+              ·
+            </span>
+            <span className="text-[#C8DCF7]">
+              The Show of Divine Adventure
+            </span>
+          </div>
           <a
             href={getEnquiryWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[#9A958B] transition-colors hover:text-[#DFC07C] tabular-nums"
+            className="font-mono font-medium text-[#F6C324] transition-colors hover:text-white tabular-nums"
           >
             WhatsApp Enquiry: {ENQUIRY_PHONE_DISPLAY}
           </a>

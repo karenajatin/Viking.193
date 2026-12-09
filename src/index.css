@@ -5,36 +5,36 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #060608;
-  --color-surface: #0E0E12;
-  --color-surface-elevated: #141419;
-  --color-gold: #C6A45C;
-  --color-gold-bright: #DFC07C;
-  --color-gold-muted: #8A713D;
-  --color-ivory: #F5F2EB;
-  --color-ash: #9A958B;
+  --color-navy-deep: #061A40;
+  --color-navy: #08214D;
+  --color-royal: #124694;
+  --color-sky-soft: #EAF3FC;
+  --color-canvas: #F4F8FC;
+  --color-sun-gold: #F4BD1D;
+  --color-sun-gold-bright: #FFCE3A;
+  --color-amber-ink: #9A6300;
+  --color-slate-ink: #475C7A;
 }
 
 @layer base {
   :root {
-    color-scheme: dark only;
-    background-color: #060608;
-    color: #F5F2EB;
+    color-scheme: light only;
+    background-color: #F4F8FC;
+    color: #08214D;
   }
 
   html {
-    color-scheme: dark only;
-    background-color: #060608 !important;
-    color: #F5F2EB !important;
+    color-scheme: light only;
+    background-color: #F4F8FC;
+    color: #08214D;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #060608 !important;
-    color: #F5F2EB !important;
+    background-color: #F4F8FC;
+    color: #08214D;
     overflow-x: hidden;
-    letter-spacing: 0.01em;
     min-height: 100dvh;
   }
 
@@ -48,23 +48,23 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom minimal dark scrollbar */
+/* Refined Royal Navy & Gold scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060608;
+  background: #EAF2FA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(198, 164, 92, 0.25);
-  border-radius: 3px;
+  background: rgba(18, 70, 148, 0.35);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(198, 164, 92, 0.45);
+  background: rgba(8, 33, 77, 0.58);
 }
 
 @media (prefers-reduced-motion: reduce) {
