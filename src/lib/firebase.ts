@@ -79,31 +79,43 @@ export async function trackSiteVisit(): Promise<void> {
   }
 }
 
+export type BookingStatus = "proceeded_to_payment" | "whatsapp_confirmed";
+
 /**
- * Saves guest booking details to Firestore (`pass_bookings`) and logs an Analytics event
- * when a visitor clicks "Confirm via WhatsApp".
+ * Saves guest booking details to Firestore (`pass_bookings`) and logs an Analytics event.
+ * Called immediately when clicking "Proceed to Payment QR" and again on "Confirm via WhatsApp"
+ * with the same `bookingRefId` so the Admin Panel merges them cleanly without duplicates.
  */
-export async function recordWhatsAppBooking(
+export async function recordPassBooking(
   ticket: ShowTicket,
   quantity: number,
-  guest: BookingGuestDetails
+  guest: BookingGuestDetails,
+  status: BookingStatus,
+  bookingRefId: string
 ): Promise<void> {
   const totalAmount = ticket.price * quantity;
 
   try {
     const analytics = await getAnalyticsSafe();
     if (analytics) {
-      logEvent(analytics, "whatsapp_booking_confirm", {
-        pass_id: ticket.id,
-        pass_type: ticket.title,
-        unit_price: ticket.price,
-        quantity,
-        value: totalAmount,
-        currency: "INR",
-      });
+      logEvent(
+        analytics,
+        status === "proceeded_to_payment"
+          ? "proceed_to_payment_qr"
+          : "whatsapp_booking_confirm",
+        {
+          pass_id: ticket.id,
+          pass_type: ticket.title,
+          unit_price: ticket.price,
+          quantity,
+          value: totalAmount,
+          currency: "INR",
+        }
+      );
     }
 
     await addDoc(collection(db, "pass_bookings"), {
+      bookingRefId,
       name: guest.name.trim(),
       mobile: guest.mobile.trim(),
       email: guest.email.trim(),
@@ -115,10 +127,10 @@ export async function recordWhatsAppBooking(
       totalAmount,
       eventName: `${EVENT_INFO.brand} — ${EVENT_INFO.eventTitle}`,
       eventDate: EVENT_INFO.date,
-      status: "whatsapp_confirmed",
+      status,
       createdAt: serverTimestamp(),
     });
   } catch {
-    // Silent fallback so WhatsApp redirection always succeeds
+    // Silent fallback so payment QR & WhatsApp flow always succeed
   }
 }

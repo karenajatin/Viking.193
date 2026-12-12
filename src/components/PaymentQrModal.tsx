@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,7 +18,7 @@ import {
   getBookingConfirmWhatsAppUrl,
   getEnquiryWhatsAppUrl,
 } from "../data/tickets";
-import { recordWhatsAppBooking } from "../lib/firebase";
+import { recordPassBooking } from "../lib/firebase";
 
 interface PaymentQrModalProps {
   ticket: ShowTicket | null;
@@ -48,11 +48,17 @@ export function PaymentQrModal({
     email: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const bookingRefIdRef = useRef<string>("");
+  const lastProceedSignatureRef = useRef<string>("");
 
   useEffect(() => {
     if (!ticket) return;
     setStep("details");
     setErrors({});
+    bookingRefIdRef.current = `${Date.now().toString(36)}-${Math.random()
+      .toString(36)
+      .slice(2, 7)}`;
+    lastProceedSignatureRef.current = "";
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -96,6 +102,26 @@ export function PaymentQrModal({
       return;
     }
     setErrors({});
+
+    const signature = [
+      ticket.id,
+      quantity,
+      guest.name.trim(),
+      guest.mobile.trim(),
+      guest.email.trim(),
+    ].join("|");
+
+    if (signature !== lastProceedSignatureRef.current) {
+      lastProceedSignatureRef.current = signature;
+      void recordPassBooking(
+        ticket,
+        quantity,
+        guest,
+        "proceeded_to_payment",
+        bookingRefIdRef.current
+      );
+    }
+
     setStep("payment");
   };
 
@@ -348,7 +374,13 @@ export function PaymentQrModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                void recordWhatsAppBooking(ticket, quantity, guest);
+                void recordPassBooking(
+                  ticket,
+                  quantity,
+                  guest,
+                  "whatsapp_confirmed",
+                  bookingRefIdRef.current
+                );
               }}
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#F4BD1D] px-5 text-xs font-bold tracking-wide text-[#071E4A] shadow-[0_6px_18px_rgba(244,189,29,0.34)] transition-colors duration-150 hover:bg-[#FFCE3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08214D]"
             >
